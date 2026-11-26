@@ -156,7 +156,7 @@ kubectl get nodes worker-1 -o yaml
 Questions:
 
 - Which are the fields in the node resource that state the available
-  resources? (They are two)
+  resources? (There are two)
 
 - Explain the meaning of those fields by leveraging the “kubectl
   explain“ tool.
