@@ -123,7 +123,8 @@ rm cilium-linux-amd64.tar.gz
 # 3. Install Cilium 1.14 in VXLAN mode
 cilium install --version 1.14.19 \
   --set ipam.mode=kubernetes \
-  --set tunnel=vxlan
+  --set tunnel=vxlan \
+  --set tunnelPort=8473
 
 cilium status --wait
 ```
