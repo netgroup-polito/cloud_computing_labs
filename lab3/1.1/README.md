@@ -116,13 +116,16 @@ CrownLabs, due to the underlying technology.
 Cilium can be installed through the provided CLI:
 ```sh
 # Download the Cilium CLI
-curl -L --remote-name-all https://github.com/cilium/cilium-cli/releases/download/v0.16.24/cilium-linux-amd64.tar.gz
-# Uncompress the TAR in the /usr/local/bin folder
+curl -L --remote-name-all https://github.com/cilium/cilium-cli/releases/download/v0.15.23/cilium-linux-amd64.tar.gz
 sudo tar xzvfC cilium-linux-amd64.tar.gz /usr/local/bin
 rm cilium-linux-amd64.tar.gz
 
-# Install Cilium
-cilium install --set ipam.mode=kubernetes
+# 3. Install Cilium 1.14 in VXLAN mode
+cilium install --version 1.14.19 \
+  --set ipam.mode=kubernetes \
+  --set tunnel=vxlan
+
+cilium status --wait
 ```
 Once the Cilium configuration completed, the control plane node should
 turn into the *Ready* status. You can check the nodes’ status through
