@@ -59,7 +59,7 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: harbor.crownlabs.polito.it/proxy/nginxdemos/hello:0.3-plain-text
+        image: harbor.ng.crownlabs.polito.it/proxy/nginxdemos/hello:0.3-plain-text
         ports:
         - name: http
           containerPort: 80
