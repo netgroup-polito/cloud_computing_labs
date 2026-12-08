@@ -27,14 +27,14 @@ is provided below.
 
 ```Dockerfile
 # 1. Build stage - Generate the Hugo website
-FROM alpine:3.18 AS builder
-## 1.1 Install Hugo
-RUN apk add --no-cache hugo
+## 1.1 Start from the official Hugo image (pin the version!)
+FROM ghcr.io/gohugoio/hugo:v0.171.0 AS builder
 ## 1.2 Copy the Hugo website source
+##     (the image runs as the unprivileged "hugo" user, which must own the files)
 WORKDIR /site
-COPY . .
+COPY --chown=hugo:hugo . .
 ## 1.3 Build the website (output goes to /site/public)
-RUN hugo -v
+RUN hugo --minify
 
 # 2. Runtime stage - Serve the website with nginx
 FROM nginx:alpine
@@ -47,7 +47,7 @@ CMD ["nginx", "-g", "daemon off;"]
 ```
 
 The above Dockerfile leverages a **multi-stage build** approach.
-In the *first stage*, based on an Alpine Linux image, Hugo is installed and
+In the *first stage*, based on the official Hugo image, Hugo is
 used to generate the static website files from the source content, just like
 you would do on your local machine.
 
@@ -66,7 +66,11 @@ docker build -t <your-username>/website:v0.1 .
 > [Chapter 1](../1.1/README.md) contains additional information about tagging and pushing images using the correct format for the Crownlabs' Harbor image registry.
 
 > [!NOTE]
-> It is expected that the Dockerfile is placed in the root directory of the Hugo website (i.e., alongside the `config.toml` file) and that the build command is executed from the same location.
+> It is expected that the Dockerfile is placed in the root directory of the Hugo website (i.e., alongside the `hugo.toml` file) and that the build command is executed from the same location.
+> It is also suggested to add a `.dockerignore` file in the same directory, to keep local build artifacts out of the build context:
+> ```sh
+> printf '.git\npublic/\nresources/_gen/\n.hugo_build.lock\n' > .dockerignore
+> ```
 
 After the image is built, you can run it locally to verify that the
 website is served correctly:
@@ -102,7 +106,7 @@ spec:
     spec:
       containers:
       - name: website
-        image: harbor.crownlabs.polito.it/cloud-sandbox/sXXXXXX/website:v0.1
+        image: harbor.ng.crownlabs.polito.it/cloud-sandbox/sXXXXXX/website:v0.1
         ports:
         - containerPort: 80
         resources:
